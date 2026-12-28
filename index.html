@@ -3,17 +3,17 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Twins - find people who look like you. Watch and share short videos and photos, discover your look-alikes, follow friends, post 24-hour stories and join communities.">
+  <meta name="description" content="Twins is a social video app made by Salpigx, a company in Uganda. Find people who look like you, share short videos, photos and 24-hour stories, follow friends and join communities.">
   <meta name="keywords" content="Twins app, look-alike app, find my twin, doppelganger, short videos, social video app, Uganda">
   <link rel="canonical" href="https://twinsapp.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Twins">
   <meta property="og:title" content="Twins - find people who look like you">
-  <meta property="og:description" content="Twins - find people who look like you. Watch and share short videos and photos, discover your look-alikes, follow friends, post 24-hour stories and join communities.">
+  <meta property="og:description" content="Twins is a social video app made by Salpigx, a company in Uganda. Find people who look like you, share short videos, photos and 24-hour stories, follow friends and join communities.">
   <meta property="og:url" content="https://twinsapp.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Twins - find people who look like you">
-  <meta name="twitter:description" content="Twins - find people who look like you. Watch and share short videos and photos, discover your look-alikes, follow friends, post 24-hour stories and join communities.">
+  <meta name="twitter:description" content="Twins is a social video app made by Salpigx, a company in Uganda. Find people who look like you, share short videos, photos and 24-hour stories, follow friends and join communities.">
 
   <!-- Speed: open connections early (Cloudinary videos, Firebase, fonts) -->
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
@@ -32,7 +32,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Twins","alternateName":"Twins app","url":"https://twinsapp.app/","description":"Twins - find people who look like you. Watch and share short videos and photos, discover your look-alikes, follow friends, post 24-hour stories and join communities."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://twinsapp.app/#site", "name": "Twins", "url": "https://twinsapp.app/", "description": "Twins is a social video app made by Salpigx, a company in Uganda. Find people who look like you, share short videos, photos and 24-hour stories, follow friends and join communities.", "publisher": {"@id": "https://twinsapp.app/#org"}}, {"@type": "MobileApplication", "name": "Twins", "operatingSystem": "Android, iOS, Web", "applicationCategory": "SocialNetworkingApplication", "url": "https://twinsapp.app/", "description": "Twins is a social video app made by Salpigx, a company in Uganda. Find people who look like you, share short videos, photos and 24-hour stories, follow friends and join communities.", "author": {"@id": "https://twinsapp.app/#org"}}, {"@type": "Organization", "@id": "https://twinsapp.app/#org", "name": "Salpigx", "url": "https://twinsapp.app/", "email": "Salpigx7@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "UG"}, "areaServed": "Worldwide", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "Salpigx7@gmail.com"}, "employee": [{"@type": "Person", "name": "Mwesigwa Emmanuel", "jobTitle": "CEO"}, {"@type": "Person", "name": "Wanyama Roscoe", "jobTitle": "Head of Programming"}]}]}</script>
   <title>Twins - Find people who look like you</title>
   <link rel="manifest" href="manifest.json">
   <style id="splash-screen-style">
@@ -93,6 +93,43 @@
       right: 0;
     }
   </style>
+  <script id="no-video-save">
+    // No "Download video / Picture in Picture" menu on videos: saving goes
+    // through the Save button, which adds the Twins logo.
+    (function () {
+      function blocked(e) {
+        var p = e.composedPath ? e.composedPath() : [];
+        for (var i = 0; i < p.length; i++) {
+          var n = p[i];
+          if (n && n.tagName && (n.tagName === 'VIDEO' || n.tagName === 'FLT-PLATFORM-VIEW')) return true;
+        }
+        return false;
+      }
+      window.addEventListener('contextmenu', function (e) {
+        if (blocked(e)) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      function lock(root) {
+        var vids = root.querySelectorAll ? root.querySelectorAll('video') : [];
+        for (var i = 0; i < vids.length; i++) {
+          var v = vids[i];
+          if (v.__locked) continue;
+          v.__locked = true;
+          v.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
+          v.setAttribute('disablePictureInPicture', '');
+          v.setAttribute('disableRemotePlayback', '');
+          v.disablePictureInPicture = true;
+          v.style.webkitTouchCallout = 'none';
+          v.style.webkitUserSelect = 'none';
+          v.style.userSelect = 'none';
+        }
+        var all = root.querySelectorAll ? root.querySelectorAll('*') : [];
+        for (var j = 0; j < all.length; j++) {
+          if (all[j].shadowRoot) lock(all[j].shadowRoot);
+        }
+      }
+      setInterval(function () { try { lock(document); } catch (e) {} }, 700);
+    })();
+  </script>
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
       document.getElementById("splash")?.remove();
@@ -113,7 +150,8 @@
   <!-- Plain text for search engines (the app itself is drawn on a canvas) -->
   <noscript>
     <h1>Twins - find people who look like you</h1>
-    <p>Twins is a short-video app. Post videos and photos, discover people who look like you, follow friends, share 24-hour stories and join communities.</p>
+    <p>Twins is a social video app made by Salpigx, a company in Uganda. Post videos and photos, discover people who look like you, follow friends, share 24-hour stories and join communities.</p>
+    <p>CEO: Mwesigwa Emmanuel. Head of Programming: Wanyama Roscoe. Email: <a href="mailto:Salpigx7@gmail.com">Salpigx7@gmail.com</a></p>
     <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="delete-account.html">Delete your account</a></p>
   </noscript>
 
